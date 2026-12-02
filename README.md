@@ -49,7 +49,8 @@ into an AppImage that runs on Linux.
 This is a community fork. Not endorsed by the Kyber team, ArmchairDevelopers,
 EA, Lucasfilm, or Disney. If you're on Windows, use the
 [official launcher](https://kyber.gg). Bugs in this Linux build go here,
-not to upstream Kyber.
+not to upstream Kyber. The BUG REPORT tab in the launcher sends one with
+the logs attached, or see [collecting logs](docs/collecting-logs.md).
 
 > [!IMPORTANT]
 > The build needs **glibc 2.39 or newer**. Ubuntu 22.04, Debian 12 and
@@ -76,8 +77,16 @@ not to upstream Kyber.
 
 ## Latest release
 
-v7.0.5-beta10 is the current build, and the in-app updater offers it.
+v7.0.6-beta10 is the current build, and the in-app updater offers it.
 
+- New BUG REPORT tab: sends a report with the logs as a GitHub issue, or
+  copies it for anyone without a GitHub account.
+- The log export takes the game logs from the Wine prefix and removes
+  tokens, account IDs and the user name.
+- New installs get GE-Proton11-14. The first start with a new Proton build
+  says that it takes longer and that the first matches can stutter.
+- The Steam copy of BF2 says right away when Steam is not running, instead
+  of waiting five minutes for the game.
 - The start dialog shows each launch step and the elapsed time instead of
   a bare spinner. Launch errors explain themselves in a dialog.
 - New System section under Settings > Logs & Activity to copy into bug
@@ -269,19 +278,17 @@ normal (non-Flatpak) browser, where the callback can work automatically.
 
 ### Custom Proton path
 
-The default flow downloads GE-Proton10-34 into
+The default flow downloads GE-Proton11-14 into
 `~/.local/share/maxima/wine/proton/` and runs BF2 from there. That version
 is pinned, so a new GE release neither changes what you run nor triggers a
-re-download. It is the only tested-stable path and the recommended default
-for most users.
+re-download. It is the recommended default for most users. Installs that
+already have GE-Proton10-34 from an older version keep it.
 
 Advanced users can override the Proton build used for BF2. Settings ->
 Mods / Proton / Wayland -> "Custom Proton Path (Experimental)" opens a dialog
 that browses for or scans the standard Steam compatibility-tools folders.
-Verified to work in testing: GE-Proton 10.x family, Proton-EM Latest,
-proton-cachyos 11.x. Newer builds with Wine 10 + DXVK 2.x can give
-noticeably smoother frame times than the bundled default, at the cost of
-losing the tested-stable safety net.
+Verified to work in testing: GE-Proton 10.x and 11.x, Proton-EM Latest,
+proton-cachyos 11.x.
 
 > [!TIP]
 > To get those builds onto your system, [ProtonPlus](https://flathub.org/en/apps/com.vysp3r.ProtonPlus)

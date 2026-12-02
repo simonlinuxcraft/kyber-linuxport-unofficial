@@ -5,6 +5,62 @@ All notable changes to the Kyber Linux Port are recorded in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 Versioning tracks upstream Kyber, with port-specific patches noted separately.
 
+## [7.0.6-beta10] - 2026-12-02 - In-App Bug Reports
+
+### Added
+
+- A BUG REPORT tab. Pick the area, describe the problem and choose which
+  logs go along: the launcher log, the game start log and the newest Kyber
+  game log, plus the System section from the settings. SEND REPORT opens an
+  issue on this repository. The first time it shows a short code to enter
+  at github.com/login/device on a phone or any browser, so it also works
+  in Game Mode on the Steam Deck. The issue holds the description, a system
+  table, the last errors and warnings of each log and the end of each log.
+
+- COPY REPORT puts the same text on the clipboard, for anyone without a
+  GitHub account. SAVE ZIP exports the full logs as before.
+
+- A hint in the bug report when the launcher or module debug logs are off,
+  with a button that turns them on.
+
+- The first start with a new Proton build shows a notice in the launch
+  dialog: Proton sets up the game files first, so that start takes longer,
+  and the first matches can stutter while the shaders are built.
+
+### Changed
+
+- New installs download GE-Proton11-14 instead of GE-Proton10-34. An
+  existing GE-Proton10-34 is kept, no forced download.
+
+### Fixed
+
+- The Steam copy of Battlefront II waited five minutes for the game to
+  connect when Steam was not running. The launcher now says right away that
+  Steam has to be open. EA app and other non-Steam copies are not affected.
+
+- A launch could hang without end when lutris.net did not answer. The
+  runtime check now gives up after 10 seconds and starts with the
+  installed runtimes.
+
+- A Proton build deleted while the launcher was running made every launch
+  fail with "custom proton path invalid" until a restart. It is detected
+  again now.
+
+- A failed module update left the update dialog stuck on installing. It
+  shows the error and can be retried.
+
+- Downloading a server's missing mods stopped when one of them did not
+  match the server list exactly. That mod is skipped now.
+
+- The log export only looked for game logs and crash dumps under the
+  Windows APPDATA path, so on Linux the zip held just the launcher log. It
+  now takes them from the Wine prefix.
+
+- Logs in the zip and in a bug report no longer carry sign-in tokens, the
+  Kyber join token, the game license, EA account IDs, mail addresses or
+  the user name in paths. The launcher log had the EA access token in
+  plain text.
+
 ## [7.0.5-beta10] - 2026-11-14 - Launch Steps and Fixes
 
 ### Added
