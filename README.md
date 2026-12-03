@@ -77,8 +77,11 @@ the logs attached, or see [collecting logs](docs/collecting-logs.md).
 
 ## Latest release
 
-v7.0.6-beta10 is the current build, and the in-app updater offers it.
+v7.0.7-beta10 is the current build, and the in-app updater offers it.
 
+- A failed PID lookup at game start now puts the Wine error into the
+  launcher log instead of an empty message.
+- kyber_cli uses the same Maxima as the launcher again.
 - New BUG REPORT tab: sends a report with the logs as a GitHub issue, or
   copies it for anyone without a GitHub account.
 - The log export takes the game logs from the Wine prefix and removes

@@ -5,6 +5,26 @@ All notable changes to the Kyber Linux Port are recorded in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 Versioning tracks upstream Kyber, with port-specific patches noted separately.
 
+## [7.0.7-beta10] - 2026-12-03 - Launch Error Logging
+
+### Fixed
+
+- When the launcher could not find the game's PID, the log only said
+  "failed to run wine command" with an empty message. It now shows the end
+  of the Wine error output, so a failed start can be traced from the log.
+
+- kyber_cli was built against an older Maxima than the launcher, without
+  the GE-Proton11-14 pin, the lutris.net timeout and the check for a
+  removed Proton build from 7.0.6. Both use the same Maxima now.
+
+### Changed
+
+- `wrapper-diag.log` records the exit code and error output of the PID
+  lookup and of the locale registry writes before the game starts.
+
+- A `MAXIMA_WINE_COMMAND` from the environment is still replaced by the
+  bundled wrapper, but the launch log now says so.
+
 ## [7.0.6-beta10] - 2026-12-02 - In-App Bug Reports
 
 ### Added
