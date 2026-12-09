@@ -5,6 +5,60 @@ All notable changes to the Kyber Linux Port are recorded in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 Versioning tracks upstream Kyber, with port-specific patches noted separately.
 
+## [7.0.8-beta10] - 2026-12-09 - Log Export and Registry Safety
+
+### Fixed
+
+- The PID lookup at game start waited for up to ten minutes on `wine-helper`,
+  while the game stops waiting for the Kyber handshake after about 30 seconds.
+  The lookup now gives up after 20 seconds, says so in the launcher log and the
+  launch continues without a PID. The long bound stays for the first start
+  with a new Proton build, which has to download its runtime.
+  Override with `KYBER_WINE_PID_TIMEOUT_SECS`.
+
+- Player names and EA account IDs reached the bug report. The redaction now
+  also covers the name of the logged-in user, the names and IDs of friends,
+  persona IDs and avatar IDs, in the launcher log as well as in the game
+  logs. Words that are also ordinary log words (Kyber, error, server) stay
+  readable.
+
+- A report or log export stopped halfway when a single log file could not be
+  read and left a broken zip behind. The zip is removed and the error is
+  shown instead.
+
+- Links from the launcher opened the software store instead of the browser
+  on KDE and SteamOS, because xdg-open inherited the AppImage environment.
+  They all start in a clean environment now: the Nexus login, the EA logout,
+  the Discord link and "open the mod page".
+
+- EA logout now looks for auth.toml under `XDG_DATA_HOME` and no longer
+  fails silently when the file cannot be deleted.
+
+- The log export looked for Windows crash dumps on Linux, where they do not
+  exist. It no longer does.
+
+### Changed
+
+- `wrapper-diag.log` and `last-game-launch.log` are part of the bug
+  report and the log export now, each as its own block, so a failed game
+  start can be read without asking for extra files.
+
+- The launcher log no longer deletes itself once it reaches 5 MB. It keeps
+  the newest 3 MB, so the start of a problem is still in the log.
+
+- `user.reg`, `system.reg` and the EA Desktop `user.ini` are written
+  atomically. A crash or a full disk during a write no longer leaves a
+  truncated file that breaks the Wine prefix.
+
+- The Maxima login timer is cleared on every error path, so a failed login
+  does not keep a second timer running.
+
+- Clearing the web cookies does not throw on systems without the in-app
+  web view anymore.
+
+- The title bar badge and the app icon have a Christmas look: Santa Tux,
+  lights and MERRY CHRISTMAS.
+
 ## [7.0.7-beta10] - 2026-12-03 - Launch Error Logging
 
 ### Fixed

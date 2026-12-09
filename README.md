@@ -77,7 +77,18 @@ the logs attached, or see [collecting logs](docs/collecting-logs.md).
 
 ## Latest release
 
-v7.0.7-beta10 is the current build, and the in-app updater offers it.
+v7.0.8-beta10 is the current build, and the in-app updater offers it.
+
+- Bug reports and the log export now carry `wrapper-diag.log` and the game
+  start log, and they remove player names and account IDs from the logs.
+  The launcher log keeps the newest 3 MB instead of wiping itself.
+- A game start no longer waits ten minutes on a stuck `wine-helper`: the PID
+  lookup gives up after 20 seconds, says so in the log and the launch goes on.
+- Links open in the browser again on KDE and SteamOS: the Nexus login, the
+  EA logout, the Discord link and "open the mod page".
+- `user.reg`, `system.reg` and the EA Desktop `user.ini` are written
+  atomically. A crash during a start does not break the Wine prefix anymore.
+- Christmas look for the title bar badge and the app icon.
 
 - A failed PID lookup at game start now puts the Wine error into the
   launcher log instead of an empty message.

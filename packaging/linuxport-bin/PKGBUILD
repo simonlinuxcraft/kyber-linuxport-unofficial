@@ -5,8 +5,8 @@
 # Not pushed to the AUR, this ships as a release asset for testing.
 pkgname=kyber-linuxport-bin
 _pkgname=KyberLinuxPort
-_appver=7.0.7-beta10
-pkgver=7.0.7_beta10
+_appver=7.0.8-beta10
+pkgver=7.0.8_beta10
 pkgrel=1
 pkgdesc="Unofficial Linux build of the Kyber mod launcher for Star Wars: Battlefront II (2017). Not endorsed by the Kyber team."
 arch=('x86_64')
@@ -30,7 +30,7 @@ provides=('kyber-launcher')
 conflicts=('kyber-launcher-unofficial-appimage' 'kyber-launcher-inofficial-appimage')
 options=('!strip' '!debug')
 source=("${_pkgname}-${_appver}-x86_64.tar.gz::${url}/releases/download/v${_appver}/${_pkgname}-x86_64.tar.gz")
-sha256sums=('574ff1303f9d799ddc9c8e52215c6b8848a731f69ba635296fa4318651f8685b')
+sha256sums=('f7aaf2c287f8e18b64393a992b52c2d5f670190a497ccc591a452a0201d2a005')
 
 package() {
     # The tarball already carries the full application tree, so unlike the
