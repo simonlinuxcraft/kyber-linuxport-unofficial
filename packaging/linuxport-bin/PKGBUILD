@@ -30,7 +30,7 @@ provides=('kyber-launcher')
 conflicts=('kyber-launcher-unofficial-appimage' 'kyber-launcher-inofficial-appimage')
 options=('!strip' '!debug')
 source=("${_pkgname}-${_appver}-x86_64.tar.gz::${url}/releases/download/v${_appver}/${_pkgname}-x86_64.tar.gz")
-sha256sums=('f7aaf2c287f8e18b64393a992b52c2d5f670190a497ccc591a452a0201d2a005')
+sha256sums=('46cc06332f52f7406521b17c1eda807a6fe39f7ca1a4ff442a116623065d7976')
 
 package() {
     # The tarball already carries the full application tree, so unlike the
