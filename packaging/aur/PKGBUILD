@@ -14,7 +14,7 @@ replaces=(kyber-launcher-inofficial-appimage)
 options=(!debug)
 install="${pkgname}.install"
 source=("$pkgname-$pkgver.tar.xz::$url/releases/download/v${_appver}/${pkgver}.tar.xz")
-sha256sums=("87f3ee7facfb1755f9893b4958c8f683b7716f171106b66ab838b93b32a8105d")
+sha256sums=("b1ce0583ee8d5d6084b3817b440199ba69c47d9f61568d179ab0dc0d0677147b")
 
 package() {
 	cd "$srcdir/"
