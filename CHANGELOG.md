@@ -5,9 +5,14 @@ All notable changes to the Kyber Linux Port are recorded in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 Versioning tracks upstream Kyber, with port-specific patches noted separately.
 
-## [7.0.8-beta10] - 2026-12-09 - Log Export and Registry Safety
+## [7.0.8-beta10.3] - 2026-12-10 - Game Update Support
 
 ### Fixed
+
+- Battlefront II did not start after the game update of 9 December 2026: the
+  Origin language dialog appeared and the launch ended before Kyber connected.
+  The launcher now installs the game executable Kyber needs next to the game
+  (216 MB, once) and starts that one. Upstream fix (Kyber 2.0.0-beta10.3).
 
 - The PID lookup at game start waited for up to ten minutes on `wine-helper`,
   while the game stops waiting for the Kyber handshake after about 30 seconds.
@@ -57,7 +62,12 @@ Versioning tracks upstream Kyber, with port-specific patches noted separately.
   web view anymore.
 
 - The title bar badge and the app icon have a Christmas look: Santa Tux,
-  lights and MERRY CHRISTMAS.
+  lights and MERRY CHRISTMAS. The AppImage build picks the logo through
+  `ICON_VARIANT` (`christmas`, the default, or `default` for the plain icon).
+
+- The What's-new dialog after an update shows a short curated list - icon,
+  headline and one or two sentences per entry - instead of the changelog
+  section. Versions without entries still fall back to the changelog.
 
 ## [7.0.7-beta10] - 2026-12-03 - Launch Error Logging
 

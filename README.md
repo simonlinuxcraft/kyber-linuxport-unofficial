@@ -77,8 +77,13 @@ the logs attached, or see [collecting logs](docs/collecting-logs.md).
 
 ## Latest release
 
-v7.0.8-beta10 is the current build, and the in-app updater offers it.
+v7.0.8-beta10.3 is the current build, and the in-app updater offers it.
 
+- Battlefront II starts again after the game update of 9 December: the
+  launcher installs the game executable Kyber needs next to the game
+  (216 MB, once) and starts that one. Based on upstream Kyber 2.0.0-beta10.3.
+- The What's-new dialog after an update shows a short list of what changed
+  instead of the changelog text.
 - Bug reports and the log export now carry `wrapper-diag.log` and the game
   start log, and they remove player names and account IDs from the logs.
   The launcher log keeps the newest 3 MB instead of wiping itself.
