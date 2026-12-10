@@ -99,7 +99,21 @@ echo "==> Placing Kyber Linux Port icon (rendered from SVG)"
 # The port has its own icon (Tux in the Kyber hexagon) so it is not mixed up
 # with the Windows launcher. Multiple raster sizes plus the SVG go
 # into the AppDir so desktop environments can pick the cleanest one.
-LOGO_SVG="$REPO_ROOT/assets/kyber-linux-port-icon.svg"
+#
+# Icon variant: "christmas" is the winter logo and the default for the winter
+# releases, "default" is the plain port icon. Switch back by setting
+# ICON_VARIANT=default here (or exporting it before the build) - nothing else
+# needs to change. Both files must stay tracked in assets/.
+ICON_VARIANT="${ICON_VARIANT:-christmas}"
+case "$ICON_VARIANT" in
+  christmas) ICON_NAME="kyber-linux-port-icon-christmas.svg" ;;
+  default) ICON_NAME="kyber-linux-port-icon.svg" ;;
+  *)
+    echo "ERROR: unknown ICON_VARIANT '$ICON_VARIANT' (use christmas or default)" >&2
+    exit 1
+    ;;
+esac
+LOGO_SVG="$REPO_ROOT/assets/$ICON_NAME"
 if [ ! -f "$LOGO_SVG" ]; then
   echo "ERROR: Icon SVG not found at $LOGO_SVG" >&2
   exit 1
