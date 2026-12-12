@@ -77,72 +77,22 @@ the logs attached, or see [collecting logs](docs/collecting-logs.md).
 
 ## Latest release
 
-v7.0.8-beta10.3 is the current build, and the in-app updater offers it.
+v7.0.9-beta10.3 is the current build, and the in-app updater offers it.
 
-- Battlefront II starts again after the game update of 9 December: the
-  launcher installs the game executable Kyber needs next to the game
-  (216 MB, once) and starts that one. Based on upstream Kyber 2.0.0-beta10.3.
-- The What's-new dialog after an update shows a short list of what changed
-  instead of the changelog text.
-- Bug reports and the log export now carry `wrapper-diag.log` and the game
-  start log, and they remove player names and account IDs from the logs.
-  The launcher log keeps the newest 3 MB instead of wiping itself.
-- A game start no longer waits ten minutes on a stuck `wine-helper`: the PID
-  lookup gives up after 20 seconds, says so in the log and the launch goes on.
-- Links open in the browser again on KDE and SteamOS: the Nexus login, the
-  EA logout, the Discord link and "open the mod page".
-- `user.reg`, `system.reg` and the EA Desktop `user.ini` are written
-  atomically. A crash during a start does not break the Wine prefix anymore.
-- Christmas look for the title bar badge and the app icon.
-
-- A failed PID lookup at game start now puts the Wine error into the
-  launcher log instead of an empty message.
-- kyber_cli uses the same Maxima as the launcher again.
-- New BUG REPORT tab: sends a report with the logs as a GitHub issue, or
-  copies it for anyone without a GitHub account.
-- The log export takes the game logs from the Wine prefix and removes
-  tokens, account IDs and the user name.
-- New installs get GE-Proton11-14. The first start with a new Proton build
-  says that it takes longer and that the first matches can stutter.
-- The Steam copy of BF2 says right away when Steam is not running, instead
-  of waiting five minutes for the game.
-- The start dialog shows each launch step and the elapsed time instead of
-  a bare spinner. Launch errors explain themselves in a dialog.
-- New System section under Settings > Logs & Activity to copy into bug
-  reports, download progress on the dock icon, and a short "what's new"
-  after each update.
-- A failed game launch no longer leaves a blank window. A Proton build that
-  was deleted or replaced gets a dialog that leads to the Proton setting.
-- The Proton build list also finds builds under `~/.steam/root`.
-- Starts on SteamOS 3.9 and openSUSE Tumbleweed, which ship nettle 4.0.
-  7.0.3 cannot start there to update itself, so download the current build
-  by hand once. Arch and CachyOS no longer need the `nettle3` package.
-- DOWNLOAD MODS no longer does nothing or stays greyed out when the server
-  or a mod lookup fails, it shows the error instead.
-- After a failed inject the launcher really stops Battlefront II and the
-  Wine processes around it.
-- Based on Kyber 2.0.0-beta10.2 with the Party System: parties and server
-  queues.
-- Joining another server while Battlefront II runs works again, without a
-  restart.
-- New icon and title bar: Tux in the Kyber hexagon, marked as unofficial.
-- Fixes from upstream Kyber for switching servers, parties, collection
-  updates, the server list and the download manager.
-- Joining no longer gets stuck until a restart when a Kyber proxy stops
-  answering.
-- The Sync button in the Mods tab finds Nexus updates for mods from the mod
-  browser, a server's "Download mods", a party, or an archive dropped onto the
-  launcher.
-- RAR and 7z mods install, not only ZIP.
-- With a free Nexus account the browser opens the "Slow download" page
-  directly, one click there sends the download to the launcher.
-- The major version follows the Kyber beta, 7 is beta10.
-
-If you are still on 6.4.10 or older, update by hand once: the broken updater
-shipped in every build before 6.4.11, so those versions cannot fetch the fix
-themselves. After that the in-app updater works.
-
-Older releases are listed in [`CHANGELOG.md`](CHANGELOG.md).
+- The custom game path is used for every step of the start. 7.0.8 asked for
+  it on every start of a Lutris, EA App or copied install.
+- The game executable Kyber needs (about 220 MB, once) is placed next to a
+  non-Steam copy as well.
+- The GAME NOT FOUND dialog searches for your install, including an EA App
+  added to Steam as a non-Steam game, and offers what it finds.
+- "Use CLI Launch" starts the Kyber game executable instead of the current one.
+- All links use the clean environment that is meant to keep KDE and SteamOS
+  from opening Discover, including the GitHub sign-in in the BUG REPORT tab.
+- Bug reports list errors before warnings and leave out known harmless
+  graphics and Proton messages. A GStreamer without the WAV plugin leaves one
+  warning in the log.
+- If the game process is not found, the game is stopped before the error
+  dialog opens.
 
 ## Heads up
 
@@ -229,6 +179,27 @@ AppImage, and pulls in its own dependencies. The manual pacman step above is
 only needed if you run the downloaded AppImage directly. The package keeps the
 `-appimage` name for now. It is built from the same release and updated
 together with it.
+
+## Game installed without Steam
+
+Kyber starts Battlefront II from the folder you point it at, so the game does
+not have to come from Steam. It works with a Lutris install, with a copy the EA
+App created, or with a folder you copied over from another machine.
+
+1. In Kyber, open Settings -> Mods / Proton / Wayland -> "Custom Game Path".
+2. Pick `starwarsbattlefrontii.exe` inside your BF2 folder, for example
+   `~/Games/ea-app/drive_c/Program Files/EA Games/STAR WARS Battlefront II`.
+3. Press Start on a server. Kyber puts the game executable it needs next to
+   your copy (about 220 MB, once) and starts that one.
+
+Things to know:
+
+- Kyber logs in to EA itself. Lutris, the EA App and Steam can stay closed.
+- The folder has to be writable, because that download lands next to your
+  executable.
+- If Kyber cannot find your install, the GAME NOT FOUND dialog searches your
+  home, the Wine prefixes and the Steam library folders and offers what it
+  finds. Pick the entry instead of typing the path by hand.
 
 ## Distro support
 

@@ -5,6 +5,75 @@ All notable changes to the Kyber Linux Port are recorded in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 Versioning tracks upstream Kyber, with port-specific patches noted separately.
 
+## [7.0.9-beta10.3] - 2026-12-12 - Custom Game Paths
+
+### Fixed
+
+- Battlefront II installed without Steam (Lutris, the EA App or a copy you made
+  yourself) did not start on 7.0.8: the launcher said it could not find the game
+  and asked for the game path again, however often you set it. The install check
+  reads a registry entry that only a Steam installation has, and 7.0.8 moved that
+  check in front of the game path. Every step of the start uses the path you set
+  now. Regression from 7.0.8.
+
+- The game executable Kyber needs (about 220 MB) was not kept up to date on
+  such a copy, so the launch would have failed at the game update of 9 December
+  instead. It is fetched next to your copy now.
+
+- A dialog that closed within its opening animation crashed with a null check
+  error and lost its own message.
+
+- The custom game path dialog accepted any text and only failed later at launch.
+  It rejects a path that is missing or is not `starwarsbattlefrontii.exe` now.
+
+- "Use CLI Launch" in the inject failure dialog started the current game
+  executable instead of the one Kyber needs since the game update of 9 December.
+  It starts the Kyber executable now.
+
+- When the launcher could not find the game process, the inject failure dialog
+  said the game had been stopped, but it kept running without Kyber. "Use CLI
+  Launch" then started a second game in the same Wine prefix. The game is
+  stopped before the dialog opens now.
+
+- A custom game path whose folder is gone (unmounted drive) failed only after
+  the download of about 220 MB. The start stops before the download with a
+  message now.
+
+- The remaining links in the launcher (GitHub sign-in and the sent report in the
+  BUG REPORT tab, EA logout, mod descriptions, Nexus profile, credits and setup
+  links, folder buttons) still opened through the AppImage environment, which
+  starts Discover instead of the browser on SteamOS and KDE. All of them use the
+  clean environment from 7.0.8 now.
+
+- A GStreamer without the plugin for WAV files threw uncaught errors on every
+  start (party invite sound, credits music). The sounds stay off and one warning
+  goes to the log instead.
+
+### Changed
+
+- The error list in a bug report no longer fills up with harmless messages from
+  the graphics and Proton runtime, and lines with ERROR, SEVERE or panic come
+  before warnings.
+
+- The footer of a report states that the zip from SAVE ZIP holds the full logs,
+  and the success message points at it.
+
+- `wrapper-diag.log` keeps its newest 400 lines instead of being emptied once it
+  passes 64 KB, so the minutes before a failed start survive.
+
+- The game log starts with the date and the launch ID of the attempt, so a log
+  can be matched to the right start.
+
+### Added
+
+- The GAME NOT FOUND dialog searches your home, the Wine prefixes and the Steam
+  library folders for Battlefront II and offers what it finds. This includes an
+  EA App that was added to Steam as a non-Steam game.
+
+- README section for installs that did not come from Steam, with the path
+  through Settings -> Mods / Proton / Wayland -> "Custom Game Path". Kyber logs
+  in to EA itself, Lutris and the EA App do not have to run.
+
 ## [7.0.8-beta10.3] - 2026-12-10 - Game Update Support
 
 ### Fixed
