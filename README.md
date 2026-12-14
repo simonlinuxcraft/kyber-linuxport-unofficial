@@ -77,22 +77,17 @@ the logs attached, or see [collecting logs](docs/collecting-logs.md).
 
 ## Latest release
 
-v7.0.9-beta10.3 is the current build, and the in-app updater offers it.
+v7.0.10-beta10.3 is the current build, and the in-app updater offers it.
 
-- The custom game path is used for every step of the start. 7.0.8 asked for
-  it on every start of a Lutris, EA App or copied install.
-- The game executable Kyber needs (about 220 MB, once) is placed next to a
-  non-Steam copy as well.
-- The GAME NOT FOUND dialog searches for your install, including an EA App
-  added to Steam as a non-Steam game, and offers what it finds.
-- "Use CLI Launch" starts the Kyber game executable instead of the current one.
-- All links use the clean environment that is meant to keep KDE and SteamOS
-  from opening Discover, including the GitHub sign-in in the BUG REPORT tab.
-- Bug reports list errors before warnings and leave out known harmless
-  graphics and Proton messages. A GStreamer without the WAV plugin leaves one
-  warning in the log.
-- If the game process is not found, the game is stopped before the error
-  dialog opens.
+- Fix for the launcher closing when SKIP is pressed in the first setup
+  before the EA login.
+- Exporting a mod collection, a Frosty collection or a map rotation uses the
+  location picked in the file dialog (upstream #98).
+- When the game process is not found, `pid-diag.log` records the Wine
+  processes at that moment. It is part of the zip from SAVE ZIP.
+- The BUG REPORT tab asks to attach that zip every time.
+- A Kyber game executable download that ends early says so and restarts on
+  the next start.
 
 ## Heads up
 

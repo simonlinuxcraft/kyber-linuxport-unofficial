@@ -5,6 +5,40 @@ All notable changes to the Kyber Linux Port are recorded in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 Versioning tracks upstream Kyber, with port-specific patches noted separately.
 
+## [7.0.10-beta10.3] - 2026-12-13 - Setup and Reports
+
+### Fixed
+
+- Pressing SKIP in the first setup before the EA login closed the whole
+  launcher (`Option::unwrap()` on `None` in `maxima.rs`). The friends list and
+  the presence stream asked Maxima before it was started. Both wait for Maxima
+  now. After SKIP the friends list stays empty until the next start.
+
+- Exporting a mod collection, a Frosty collection or a map rotation passed the
+  save location from file_picker 12 as a URI path instead of a file path.
+  Upstream fix #98.
+
+### Changed
+
+- A download of the Kyber game executable that ends early reports that the
+  download did not complete and restarts on the next start, instead of a CRC
+  mismatch.
+
+- The BUG REPORT tab asks to save and attach the zip from SAVE ZIP every time,
+  also when the report goes to GitHub. The report footer and the success
+  message say the same.
+
+- `tools/flutter-revision` points to Flutter 3.50.2, the version the releases
+  are built with.
+
+### Added
+
+- When the lookup of the game process fails or times out, Maxima writes
+  `pid-diag.log` next to the Wine prefix: kernel, NTSync device, prefix, the
+  wineserver folders in `/tmp/.wine-<uid>` and the Wine, Proton runtime and
+  game processes with their namespaces. No command lines or tokens. The file is
+  part of SAVE ZIP and shows up as "PID lookup diag" in the BUG REPORT tab.
+
 ## [7.0.9-beta10.3] - 2026-12-12 - Custom Game Paths
 
 ### Fixed
