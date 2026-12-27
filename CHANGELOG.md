@@ -5,6 +5,88 @@ All notable changes to the Kyber Linux Port are recorded in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 Versioning tracks upstream Kyber, with port-specific patches noted separately.
 
+## [7.0.11-beta10.3] - 2026-12-27 - Support and Updates
+
+### Added
+
+- The BUG REPORT tab is now called SUPPORT and has a second page, DIAGNOSE
+  (EXPERIMENTAL). RUN CHECKS reads the Proton build, the Wine prefix, the Steam
+  client, the umu runtime, the game folder, the free disk space, what
+  `localhost` resolves to and the logs of the last game start. Each line ends
+  as OK, WARNING, PROBLEM or SKIPPED. Nothing is changed and nothing is sent.
+  COPY RESULT copies the list. The page does not show every problem.
+
+- The check results go into the bug report when "Diagnose" is ticked. The
+  system table of the report also lists the graphics cards, the Force DX11
+  setting and whether the umu runtime is installed. A "Disconnected from
+  server" line with its reason from the game log counts as a problem line.
+
+- The launch error dialog has an "Open diagnostics" button that opens the
+  SUPPORT tab.
+
+- A call to the Kyber API that the server answers with an error is written to
+  the launcher log with the method name and the status.
+
+### Changed
+
+- A new launcher version is offered as a card in the bottom right corner with
+  a short sound, in place of the dialog that blocked the start. The start does
+  not wait for the update check. Card and sound stay off while the game runs.
+  The download shows its progress in the card and ends after 60 seconds
+  without data. RESTART NOW replaces the AppImage and restarts the launcher.
+
+- The module update dialog and the start dialog do not close on a click next
+  to them. In the start dialog Esc is locked during the module update, the
+  download of the game executable and the start steps. After the DLL handshake
+  the title reads "Game is loading..." and Esc closes the dialog, the game
+  keeps running.
+
+- A game start is refused while the previous one is still running. The lock
+  covers the normal start and the start through `kyber_cli`.
+
+- The launcher hands the module folder, the game folders and a mod folder
+  given as an absolute path to the game container
+  (`PRESSURE_VESSEL_FILESYSTEMS_RW`), also for the start through `kyber_cli`.
+
+- The launcher data folder and the Maxima folder are set to mode 700 at start.
+
+- Reports and exported logs replace the Linux user name in paths (taken from
+  `HOME` and `USER`), the hardware hash and player names with their ids. The
+  replacement runs in the background.
+
+- The GitHub sign-in of the SUPPORT tab sends the client id in the request
+  body.
+
+- Downloads started on the Nexus website: when the download link carries no
+  file name, the name comes from the response of the Nexus server.
+
+- A zip that is empty, cannot be read or unpacks only in part counts as
+  failed. The temporary folder is removed, the archive stays and the message
+  names the file. Downloading the same file again replaces the earlier one.
+
+- The request for the file name and size of a download has a timeout (10 s to
+  connect, 30 s for the answer).
+
+- Maxima checks the GE-Proton download against a pinned SHA-256 before
+  unpacking. On a mismatch the file is deleted and the start ends with a
+  message. Runtime downloads without https are refused, and so are archive
+  entries that point outside the target folder.
+
+- Module sources match upstream Kyber 2.0.0-beta10.4. The module itself comes
+  from the Kyber servers, the launcher does not ship it.
+
+### Fixed
+
+- The launcher aborted at start when no sound server was reachable
+  (`al::backend_exception` from the bundled OpenAL behind GStreamer). The
+  OpenAL sink is ranked out now.
+
+- The line "umu runtime" in the report said "downloads on first launch" with
+  Proton builds that use the newer Steam runtime, although the runtime was
+  installed.
+
+- A failed write of the last seen version at start is caught and logged.
+
 ## [7.0.10-beta10.3] - 2026-12-13 - Setup and Reports
 
 ### Fixed

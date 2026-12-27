@@ -49,7 +49,7 @@ into an AppImage that runs on Linux.
 This is a community fork. Not endorsed by the Kyber team, ArmchairDevelopers,
 EA, Lucasfilm, or Disney. If you're on Windows, use the
 [official launcher](https://kyber.gg). Bugs in this Linux build go here,
-not to upstream Kyber. The BUG REPORT tab in the launcher sends one with
+not to upstream Kyber. The SUPPORT tab in the launcher sends one with
 the logs attached, or see [collecting logs](docs/collecting-logs.md).
 
 > [!IMPORTANT]
@@ -77,17 +77,20 @@ the logs attached, or see [collecting logs](docs/collecting-logs.md).
 
 ## Latest release
 
-v7.0.10-beta10.3 is the current build, and the in-app updater offers it.
+v7.0.11-beta10.3 is the current build, and the in-app updater offers it.
 
-- Fix for the launcher closing when SKIP is pressed in the first setup
-  before the EA login.
-- Exporting a mod collection, a Frosty collection or a map rotation uses the
-  location picked in the file dialog (upstream #98).
-- When the game process is not found, `pid-diag.log` records the Wine
-  processes at that moment. It is part of the zip from SAVE ZIP.
-- The BUG REPORT tab asks to attach that zip every time.
-- A Kyber game executable download that ends early says so and restarts on
-  the next start.
+- The BUG REPORT tab is now SUPPORT. Its new DIAGNOSE page (experimental)
+  reads the Proton build, the Wine prefix, the game folder, disk space and
+  the last logs and lists what it finds. Nothing is changed or sent.
+- A new launcher version shows up as a card in the bottom right corner with a
+  short sound. The card stays hidden while the game runs.
+- The start dialog does not close on a click next to it, and Esc is locked
+  while the start steps run.
+- Downloads started on the Nexus website take their file name from Nexus when
+  the link has none. A damaged or empty archive is reported and not installed.
+- Reports and exported logs replace the Linux user name, the hardware hash
+  and player names.
+- Fix for the launcher aborting at start without a reachable sound server.
 
 ## Heads up
 
