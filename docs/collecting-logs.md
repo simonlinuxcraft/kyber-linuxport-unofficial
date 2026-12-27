@@ -2,10 +2,12 @@
 
 Reproduce the problem once before you report it.
 
-## The BUG REPORT tab
+## The SUPPORT tab
 
-Since 7.0.6 the launcher has a BUG REPORT tab. Pick the area, describe what
-happened and leave the logs ticked.
+The launcher has a SUPPORT tab, called BUG REPORT up to 7.0.10. It opens on
+DIAGNOSE, an experimental page with a few read-only checks. ADD TO BUG REPORT
+there puts the check results into the report. Switch to BUG REPORT at the
+top, pick the area, describe what happened and leave the logs ticked.
 
 - SEND REPORT opens an issue here. The first time it shows a code to enter
   at github.com/login/device, on your phone or any browser.
