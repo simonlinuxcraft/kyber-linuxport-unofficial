@@ -36,6 +36,11 @@ The raw file contains your EA `access_token` in plain text. Don't post it in
 a public channel or issue. Send it privately, or delete every line that
 contains `access_token=` first.
 
+A file written by 7.0.11 or older can also contain your Nexus Mods API key,
+if you connected Nexus Mods in the launcher. Delete every line that contains
+`api_key` or `connection_token` as well. The launcher removes the key from
+the file at its next start from 7.0.12 on.
+
 ### 2. Game start log
 
 ```
