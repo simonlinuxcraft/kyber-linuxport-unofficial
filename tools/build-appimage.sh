@@ -579,6 +579,20 @@ if [ -f "$_mkvp" ]; then
   patchelf --set-rpath '$ORIGIN:$ORIGIN/../../lib' "$_mkvp"
 fi
 
+for _so in "$APPDIR"/usr/bin/lib/*.so; do
+  _rp="$(patchelf --print-rpath "$_so" 2>/dev/null || true)"
+  case "$_rp" in
+    */flutter/ephemeral*) ;;
+    *) continue ;;
+  esac
+  _keep="$(printf '%s' "$_rp" | tr ':' '\n' | grep -v '/flutter/ephemeral$' | paste -sd: - || true)"
+  if [ -n "$_keep" ]; then
+    patchelf --set-rpath "$_keep" "$_so"
+  else
+    patchelf --remove-rpath "$_so"
+  fi
+done
+
 echo "==> Checking symbol versions against the release floor"
 # Bundled system libs inherit the build host's glibc and libstdc++. A build on a
 # newer distro passes the AppRun gate (kyber-glibc-precheck.sh) and then fails
