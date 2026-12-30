@@ -30,9 +30,7 @@ syntax needs **podman ≥ 4.3**, and Ubuntu 22.04's podman 3.4.4 rejects it with
 emits plain `--userns keep-id`:
 
 ```bash
-curl -fsSL -o /tmp/d.tgz https://github.com/89luca89/distrobox/archive/refs/tags/1.7.2.1.tar.gz
-tar -xzf /tmp/d.tgz -C /tmp
-/tmp/distrobox-1.7.2.1/install --prefix ~/.local
+d=$(mktemp -d) && curl -fsSL https://github.com/89luca89/distrobox/archive/refs/tags/1.7.2.1.tar.gz | tar -xz -C "$d" && "$d"/distrobox-1.7.2.1/install --prefix ~/.local
 ```
 
 (The upstream `install` one-liner pulls the 2.0 binary even with `--version`, so
