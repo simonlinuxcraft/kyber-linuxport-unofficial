@@ -477,6 +477,13 @@ else
 fi
 EOF
 
+apprun_inject KYBER_APPIMAGE_OWN '# KYBER_UPDATE_URL' <<'EOF'
+# KYBER_APPIMAGE_OWN
+if [ -n "${APPIMAGE:-}" ] && [ ! "${APPDIR:-}" -ef "$this_dir" ]; then
+    unset APPIMAGE
+fi
+EOF
+
 # Quiet GTK input-method warnings (IBus / GTK modules missing) that look like
 # errors on minimal/immutable systems (Steam Deck etc.) but are harmless. Only
 # fallback-set with ${:-}, so a host with a real ibus/fcitx setup keeps it.
