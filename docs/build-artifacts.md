@@ -54,7 +54,7 @@ build deletes it.
 Run after the AppImage, it reuses the AppDir that step 2 produced.
 
 ```bash
-cd tools && tar --transform 's,^KyberLinuxPort\.AppDir,KyberLinuxPort,' -czf KyberLinuxPort-x86_64.tar.gz KyberLinuxPort.AppDir
+cd tools && tar --owner=0 --group=0 --numeric-owner --transform 's,^KyberLinuxPort\.AppDir,KyberLinuxPort,' -czf KyberLinuxPort-x86_64.tar.gz KyberLinuxPort.AppDir
 ```
 
 Output: `tools/KyberLinuxPort-x86_64.tar.gz`, around 183 MB, roughly 15 seconds.
