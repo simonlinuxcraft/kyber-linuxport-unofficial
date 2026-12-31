@@ -104,7 +104,7 @@ echo "==> Placing Kyber Linux Port icon (rendered from SVG)"
 # releases, "default" is the plain port icon. Switch back by setting
 # ICON_VARIANT=default here (or exporting it before the build) - nothing else
 # needs to change. Both files must stay tracked in assets/.
-ICON_VARIANT="${ICON_VARIANT:-christmas}"
+ICON_VARIANT="${ICON_VARIANT:-default}"
 case "$ICON_VARIANT" in
   christmas) ICON_NAME="kyber-linux-port-icon-christmas.svg" ;;
   default) ICON_NAME="kyber-linux-port-icon.svg" ;;
