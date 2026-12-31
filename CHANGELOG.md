@@ -5,6 +5,62 @@ All notable changes to the Kyber Linux Port are recorded in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 Versioning tracks upstream Kyber, with port-specific patches noted separately.
 
+## [7.0.12-beta10.3] - 2026-12-31 - Security Hardening
+
+### Security
+
+- Connecting Nexus Mods wrote the API key and the connection token to
+  `log.txt`, also with debug logs off, and SAVE ZIP kept them (#50). The
+  answer is not logged now, with debug logs on either. Both values are removed
+  from an existing `log.txt` at start. Log zips and copies made with 7.0.11 or
+  older can still contain them.
+
+- Login tokens, license and session keys and the `key`, `code` and `token`
+  parameters of links are replaced before a line is written to `log.txt`.
+  Until now this happened only on export.
+
+- Log lines and errors sent to Sentry go without these tokens and without the
+  home folder path. The EA name and id are still sent, as in upstream Kyber.
+  Sentry starts after the settings are loaded and does not start when it is
+  opted out.
+
+- The local server the game module talks to listens on 127.0.0.1 only, in the
+  launcher and in `kyber_cli`. It listened on all network interfaces before.
+
+- Links in mod descriptions and pages embedded there, in Nexus profiles and in
+  player reports open only with http or https. A collection import skips
+  direct download links without https.
+
+- A `kl://` link that joins a server or starts the game shows a dialog with the
+  server or collection name first. The game starts after a click on START.
+
+- Deleting a collection skips entries that point outside the mods folder.
+
+- The cache folder in the temp directory is set to mode 700. The start request
+  for `kyber_cli` is written to a private temp folder, and the download of the
+  older game executable is unpacked in the Maxima folder instead of `/tmp`.
+
+- Maxima sets `auth.toml` to mode 600 when it writes the file and leaves the
+  refresh token out of the error text.
+
+- Ten root certificates of TrustCor, E-Tugra and emSign are removed from the
+  bundled list. The system certificates are used as before.
+
+- An `APPIMAGE` variable inherited from another program is ignored, so self
+  install and update do not touch a foreign AppImage.
+
+### Changed
+
+- Debug lines are only logged with Launcher Debug Mode on. The switch takes
+  effect without a restart.
+
+- The app icon and the title bar badge are the regular ones again.
+
+- The plugin libraries carry no build path in their RUNPATH, and the tar.gz is
+  packed without the name of the build account.
+
+- `pubspec.lock` and the launcher's `Cargo.lock` are tracked.
+
 ## [7.0.11-beta10.3] - 2026-12-27 - Support and Updates
 
 ### Added

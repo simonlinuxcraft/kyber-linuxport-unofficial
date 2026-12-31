@@ -77,20 +77,18 @@ the logs attached, or see [collecting logs](docs/collecting-logs.md).
 
 ## Latest release
 
-v7.0.11-beta10.3 is the current build, and the in-app updater offers it.
+v7.0.12-beta10.3 is the current build, and the in-app updater offers it.
 
-- The BUG REPORT tab is now SUPPORT. Its new DIAGNOSE page (experimental)
-  reads the Proton build, the Wine prefix, the game folder, disk space and
-  the last logs and lists what it finds. Nothing is changed or sent.
-- A new launcher version shows up as a card in the bottom right corner with a
-  short sound. The card stays hidden while the game runs.
-- The start dialog does not close on a click next to it, and Esc is locked
-  while the start steps run.
-- Downloads started on the Nexus website take their file name from Nexus when
-  the link has none. A damaged or empty archive is reported and not installed.
-- Reports and exported logs replace the Linux user name, the hardware hash
-  and player names.
-- Fix for the launcher aborting at start without a reachable sound server.
+- Connecting Nexus Mods wrote the API key to the launcher log. The answer is
+  not logged now, and the key is removed from an existing log at start. Log
+  zips saved with an older version can still contain it.
+- Login tokens are replaced before a line is written to the log, and error
+  reports to Sentry leave out tokens and the home folder path.
+- The local server the game module talks to listens on 127.0.0.1 only.
+- A link from a website or Discord that joins a server or starts the game asks
+  first. Links from mod pages open only with http or https, and deleting a
+  collection skips entries outside the mods folder.
+- The app icon and the title bar badge are the regular ones again.
 
 ## Heads up
 
