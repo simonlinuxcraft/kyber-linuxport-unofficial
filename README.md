@@ -77,18 +77,16 @@ the logs attached, or see [collecting logs](docs/collecting-logs.md).
 
 ## Latest release
 
-v7.0.12-beta10.3 is the current build, and the in-app updater offers it.
+v7.0.13-beta10.3 is the current build, and the in-app updater offers it.
 
-- Connecting Nexus Mods wrote the API key to the launcher log. The answer is
-  not logged now, and the key is removed from an existing log at start. Log
-  zips saved with an older version can still contain it.
-- Login tokens are replaced before a line is written to the log, and error
-  reports to Sentry leave out tokens and the home folder path.
-- The local server the game module talks to listens on 127.0.0.1 only.
-- A link from a website or Discord that joins a server or starts the game asks
-  first. Links from mod pages open only with http or https, and deleting a
-  collection skips entries outside the mods folder.
-- The app icon and the title bar badge are the regular ones again.
+- While a server waited for its mods, picking another server could start the
+  join too early and end in "Bad state: No element". The launcher checks the
+  mods of the waiting server now.
+- The search for the running game is repeated for up to 20 seconds. If it finds
+  nothing, a dialog asks whether to start the game again.
+- The interface font is Roboto Condensed, also in the title bar badge.
+- The window has rounded corners. Maximized, tiled and in full screen it stays
+  square.
 
 ## Heads up
 

@@ -5,6 +5,33 @@ All notable changes to the Kyber Linux Port are recorded in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 Versioning tracks upstream Kyber, with port-specific patches noted separately.
 
+## [7.0.13-beta10.3] - 2027-01-01 - Design and Join Fixes
+
+### Fixed
+
+- While a server waited for its mods to download, the launcher checked the mods
+  of the server selected in the list instead. With another server selected it
+  joined the waiting one without its mods and failed with "Bad state: No
+  element" (#51). It checks the waiting server now. Joining another server ends
+  the wait.
+
+- The search for the running game process is repeated every second for up to 20
+  seconds. Before, one search without a result ended the start (#29, #49). An
+  error of the search helper itself still ends it at once.
+
+### Changed
+
+- When the game process is not found, a dialog says so and offers TRY AGAIN. It
+  showed the "inject failed" dialog before.
+
+- The interface font is Roboto Condensed instead of Barlow Condensed. The title
+  bar badge uses it for all three texts.
+
+- The window has rounded corners and a softer shadow. Maximized, tiled, in full
+  screen and under gamescope it stays square.
+
+- The subtitle on the COLLECTIONS page shrinks to fit on one line.
+
 ## [7.0.12-beta10.3] - 2026-12-31 - Security Hardening
 
 ### Security
