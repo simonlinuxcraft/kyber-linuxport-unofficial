@@ -51,6 +51,8 @@ EA, Lucasfilm, or Disney. If you're on Windows, use the
 [official launcher](https://kyber.gg). Bugs in this Linux build go here,
 not to upstream Kyber. The SUPPORT tab in the launcher sends one with
 the logs attached, or see [collecting logs](docs/collecting-logs.md).
+Common problems and what fixed them are in
+[troubleshooting](docs/troubleshooting.md).
 
 > [!IMPORTANT]
 > The build needs **glibc 2.39 or newer**. Ubuntu 22.04, Debian 12 and
@@ -154,7 +156,7 @@ chmod +x ~/Applications/KyberLinuxPort-x86_64.AppImage
 On first start the launcher asks if you want it in your app menu. Say
 yes: that also sets up the handler the EA login returns through.
 
-Tested on Ubuntu 26.04 with an Nvidia RTX 3060. Other distros should work
+Tested on Ubuntu 26.04 with an Nvidia RTX 5060 Ti. Other distros should work
 since the AppImage bundles its own runtime, but I haven't verified every
 one personally. The build needs glibc 2.39 or newer, so older releases
 (Ubuntu 22.04, Debian 12, SteamOS 3.6) cannot run it; use 24.04+, Fedora,
@@ -228,9 +230,9 @@ A few notes on the entries that changed:
   never run a Proton game has no Steam runtime to reuse, so the first game
   start pulls one down and can take a long time.
 
-**Test rig:** Ubuntu 26.04, Ryzen 7 5800X, RTX 3060, 32 GB DDR4, BF2 through
-Steam-Proton with GE-Proton. DX12 does not work on it, DX11 gives 60 to 80 FPS
-on Ultra.
+**Test rig:** Ubuntu 26.04, Ryzen 7 5800X, RTX 5060 Ti, 32 GB DDR4, BF2
+through Steam-Proton with GE-Proton. Older releases were tested with an
+RTX 3060. DX12 did not work on that card, DX11 did.
 
 > [!TIP]
 > If BF2 runs rough, the [FPS Booster](https://www.nexusmods.com/starwarsbattlefront22017/mods/12086)
@@ -250,7 +252,7 @@ completes. To finish login manually:
 2. After signing in, the browser tries to open a `qrc://...` link and
    shows an error or blank page. Copy that link (or just the `code=...`
    value from it).
-3. Back in the launcher, paste it into the field under "Browser did not
+3. Back in the launcher, paste it into the field under "Browser didn't
    return to the launcher?" on the login screen and submit.
 
 On a detected Steam Deck that paste field is shown expanded by default.
@@ -269,7 +271,7 @@ re-download. It is the recommended default for most users. Installs that
 already have GE-Proton10-34 from an older version keep it.
 
 Advanced users can override the Proton build used for BF2. Settings ->
-Mods / Proton / Wayland -> "Custom Proton Path (Experimental)" opens a dialog
+Mods / Proton / Wayland -> "Proton Build" opens a dialog
 that browses for or scans the standard Steam compatibility-tools folders.
 Verified to work in testing: GE-Proton 10.x and 11.x, Proton-EM Latest,
 proton-cachyos 11.x.

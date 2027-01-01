@@ -2,8 +2,8 @@
 
 This is an **unofficial, community-maintained Linux port** of the Kyber
 Launcher. It only covers the Linux loading/injection layer and packaging.
-The core `Kyber.dll` is an upstream, closed-source component and is **not**
-part of this project's source.
+The core `Kyber.dll` is built and served by the upstream Kyber project. This
+port does not build, change or ship it.
 
 ## Supported Versions
 

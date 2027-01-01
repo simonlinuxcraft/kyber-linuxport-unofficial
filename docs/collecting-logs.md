@@ -50,7 +50,17 @@ the file at its next start from 7.0.12 on.
 The Proton/Wine output of the last game start. It is overwritten on every
 start, so copy it right after the failed attempt.
 
-### 3. Kyber game logs
+### 3. PID log
+
+```
+~/.local/share/maxima/wine/pid-diag.log
+```
+
+Only there if the launcher could not find the running game. It lists the Wine
+processes at that moment. Every failed search overwrites it, so copy it right
+away. The file is not redacted. It can contain your user name in paths.
+
+### 4. Kyber game logs
 
 The newest `kyber_*.log` from the BF2 Wine prefix:
 
@@ -62,7 +72,7 @@ The newest `kyber_*.log` from the BF2 Wine prefix:
 If the folder is missing or empty, the game never got far enough to load
 Kyber. That is useful to know too.
 
-### 4. System info
+### 5. System info
 
 Say which distro you use, whether BF2 is the Steam or EA app copy and which
 Proton build is set.

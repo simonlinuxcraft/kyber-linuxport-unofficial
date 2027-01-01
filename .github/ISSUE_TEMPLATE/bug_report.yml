@@ -1,0 +1,77 @@
+name: Bug report
+description: Something in the Linux build does not work
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        The SUPPORT tab in the launcher can send this report with the logs attached. Use this form if the launcher does not start, or if you prefer the browser.
+
+        Please look at [troubleshooting](https://github.com/simonlinuxcraft/kyber-linuxport-unofficial/blob/main/docs/troubleshooting.md) first.
+  - type: dropdown
+    id: area
+    attributes:
+      label: Area
+      options:
+        - Launcher does not start
+        - Game does not start
+        - Joining a server
+        - Hosting a server
+        - Login
+        - Mods
+        - Other
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened
+      description: What did you do, what did you expect, and what happened instead?
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Launcher version
+      placeholder: 7.0.13-beta10.3
+    validations:
+      required: true
+  - type: dropdown
+    id: package
+    attributes:
+      label: Package
+      options:
+        - AppImage
+        - AUR
+        - tar.gz
+        - Other
+    validations:
+      required: true
+  - type: input
+    id: distro
+    attributes:
+      label: Distro and version
+      placeholder: Ubuntu 26.04
+    validations:
+      required: true
+  - type: dropdown
+    id: source
+    attributes:
+      label: Where is your copy of Battlefront II from?
+      options:
+        - Steam
+        - EA App or Lutris
+        - Epic Games
+        - Other
+    validations:
+      required: true
+  - type: input
+    id: gpu
+    attributes:
+      label: Graphics card and driver
+      placeholder: RTX 5060 Ti, NVIDIA driver version
+  - type: textarea
+    id: logs
+    attributes:
+      label: Logs
+      description: Drop the zip from SUPPORT, BUG REPORT, SAVE ZIP here. Do not post log.txt from the folder directly, it can contain your EA token.
