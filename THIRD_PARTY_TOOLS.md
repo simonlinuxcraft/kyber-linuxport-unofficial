@@ -1,7 +1,8 @@
 # Third-Party Build Tools
 
 The `tools/` directory carries three helper utilities used **only at
-build time** to assemble the AppImage. They are not embedded into or
+build time** to assemble the AppImage, and the AppImage runtime, which
+**is part of every AppImage**. The three helpers themselves are not
 redistributed inside the produced AppImage.
 
 ## linuxdeploy
@@ -33,12 +34,25 @@ redistributed inside the produced AppImage.
 - **Used for**: Final step - squashing the AppDir into the
   `KyberLinuxPort-x86_64.AppImage` runtime + squashfs blob.
 
+## AppImage type-2 runtime (shipped in the AppImage)
+
+- **File**: `tools/type2-runtime-x86_64`
+- **Project**: <https://github.com/AppImage/type2-runtime>, commit `3d17002`
+- **License**: MIT. It is linked statically against musl libc (MIT),
+  libfuse (LGPL-2.1), squashfuse (BSD-2-Clause), libzstd (BSD-3-Clause),
+  zlib (Zlib) and mimalloc (MIT)
+- **Used for**: First part of the AppImage file. Mounts the image through
+  FUSE3 or FUSE2, or unpacks it when neither is there. The build script
+  passes it to appimagetool with `--runtime-file`.
+- **Source**: The repository above holds the source and the build scripts,
+  for a static build.
+
 ## Why bundled instead of fetched at build time
 
-These three tools have their own release cadence and occasional
+These files have their own release cadence and occasional
 behaviour drift. Pinning them in-tree gives us reproducible builds
 and avoids "build broke because upstream changed" scenarios. License
-compatibility (MIT, redistribution allowed) makes this safe.
+compatibility (redistribution allowed, see above) makes this safe.
 
 If you want to refresh them, fetch the latest upstream releases (URLs
 above) and replace the files. The build script does not depend on a
@@ -46,8 +60,8 @@ specific version.
 
 ## Runtime-discovered Compatibility Tools (not bundled)
 
-The optional **Custom Proton Path** feature (Settings -> Mod
-Configuration on Linux) lets advanced users point Kyber at a Proton
+The optional **Custom Proton Path** feature (Settings -> Mods /
+Proton / Wayland) lets advanced users point Kyber at a Proton
 build of their own choice instead of the default GE-Proton that
 Maxima downloads. None of the Proton builds below are bundled, fetched,
 or redistributed by this project; the user provides them themselves

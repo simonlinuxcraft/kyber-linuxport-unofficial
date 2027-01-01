@@ -30,15 +30,21 @@ GPL-3.0-only work by simonlinuxcraft:
 
 ## Build-time tools (vendored, not redistributed in the AppImage)
 
-The `tools/` directory carries two helper AppImages used **only at
-build time** to assemble the final Kyber AppImage. They are not
-redistributed inside the produced AppImage:
+The `tools/` directory carries three helpers used **only at build
+time** to assemble the final Kyber AppImage. They are not redistributed
+inside the produced AppImage:
 
 | Path | Project | License | Source |
 |---|---|---|---|
 | `tools/linuxdeploy-x86_64.AppImage` | linuxdeploy | MIT | <https://github.com/linuxdeploy/linuxdeploy> |
 | `tools/linuxdeploy-plugin-gtk.sh` | linuxdeploy-plugin-gtk | MIT | <https://github.com/linuxdeploy/linuxdeploy-plugin-gtk> |
 | `tools/appimagetool-x86_64.AppImage` | AppImageKit | MIT | <https://github.com/AppImage/appimagetool> |
+
+## AppImage runtime (redistributed in the AppImage)
+
+| Path | Project | License | Source |
+|---|---|---|---|
+| `tools/type2-runtime-x86_64` | AppImage type-2 runtime, commit `3d17002` | MIT, statically linked with musl (MIT), libfuse (LGPL-2.1), squashfuse (BSD-2-Clause), libzstd (BSD-3-Clause), zlib (Zlib) and mimalloc (MIT) | <https://github.com/AppImage/type2-runtime> |
 
 See [`THIRD_PARTY_TOOLS.md`](THIRD_PARTY_TOOLS.md) for the full
 attribution and download URLs.
